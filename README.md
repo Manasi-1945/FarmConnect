@@ -109,34 +109,7 @@ FarmConnect/
 
 ---
 
-## API Endpoints
 
-| Module | Method | Endpoint | Access | Description |
-| --- | --- | --- | --- | --- |
-| Auth | `POST` | `/api/auth/register` | Public | Register Farmer / Buyer / Transporter |
-| Auth | `POST` | `/api/auth/login` | Public | Login with Email or Phone Number |
-| Auth | `GET` / `PUT` | `/api/auth/profile` | Auth | Get or update user profile |
-| Auth | `GET` | `/api/auth/farmers` | Public | Regional farmers directory |
-| Auth | `GET` | `/api/auth/farmers/:id` | Public | Single farmer profile & listed crops |
-| Products | `GET` | `/api/products` | Public | List crops with filter, search, and sort |
-| Products | `GET` | `/api/products/:id` | Public | Crop details + same product by various farmers |
-| Products | `GET` | `/api/products/farmer/my-products` | Farmer | Farmer's own listings |
-| Products | `POST` / `PUT` / `DELETE` | `/api/products/:id?` | Farmer | Create, update, delete crop |
-| Cart | `GET` / `POST` / `DELETE` | `/api/cart` | Auth | Get cart, add item, or clear cart |
-| Cart | `PUT` / `DELETE` | `/api/cart/:productId` | Auth | Update item quantity or remove item |
-| Orders | `POST` | `/api/orders/promo/validate` | Public | Validate promo code (`FARM10`, `FRESH50`) |
-| Orders | `POST` | `/api/orders` | Buyer | Place order & create transport job |
-| Orders | `GET` | `/api/orders/my-orders` | Auth | Buyer order history & tracking |
-| Orders | `GET` | `/api/orders/farmer/deals` | Farmer | Confirmed deals & total sales |
-| Orders | `PUT` | `/api/orders/:id/confirm` | Farmer | Confirm buyer order |
-| Orders | `PUT` | `/api/orders/:id/payment` | Farmer | Mark payment received |
-| Transport | `GET` | `/api/transport/available` | Auth | Available pickup notifications |
-| Transport | `GET` | `/api/transport/my-deliveries` | Transporter | Assigned deliveries |
-| Transport | `PUT` | `/api/transport/:id/accept` | Transporter | Accept delivery job |
-| Transport | `PUT` | `/api/transport/:id/status` | Transporter | Update status (`picked_up`, `in_transit`, `delivered`) |
-| Issues | `GET` / `POST` | `/api/issues` | Auth | View or submit farmer problem reports |
-
----
 
 ## Local Setup
 
@@ -180,16 +153,4 @@ npm run dev
 
 ---
 
-## Project Team
 
-Submitted in partial fulfillment for the award of **Bachelor of Technology in Computer Science and Engineering (AIML & Data Science)** at **KIT's College of Engineering (Autonomous), Kolhapur** (May 2025).
-
-| Roll No | Name | PRN No |
-| --- | --- | --- |
-| 27 | Aditya Tiwade | 2324000285 |
-| 65 | Richa Bajari | 2324000731 |
-| 69 | Swarda Naik | 2324001048 |
-| 72 | Manasi Khade | 2425010015 |
-
-**Supervisor:** Mr. Deepak Dattawadkar (Assistant Professor, Dept. of CSE - AIML & DS)  
-**Head of Department:** Dr. Uma P. Gurav (Associate Professor, Dept. of CSE - AIML & DS)
