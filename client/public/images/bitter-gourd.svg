@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <rect width="320" height="220" fill="#f8fafc"/>
+  <ellipse cx="160" cy="184" rx="108" ry="16" fill="#e2e8f0"/>
+  <!-- Whole bitter gourd -->
+  <path d="M58 62 C98 46 168 88 216 146 C224 156 218 172 204 170 C148 164 82 118 54 78 C46 68 50 64 58 62 Z" fill="#4d7c0f"/>
+  <g fill="#65a30d">
+    <ellipse cx="86" cy="78" rx="16" ry="8" transform="rotate(34 86 78)"/>
+    <ellipse cx="118" cy="100" rx="18" ry="9" transform="rotate(38 118 100)"/>
+    <ellipse cx="152" cy="126" rx="18" ry="9" transform="rotate(42 152 126)"/>
+    <ellipse cx="182" cy="148" rx="16" ry="8" transform="rotate(36 182 148)"/>
+    <ellipse cx="104" cy="116" rx="14" ry="7" transform="rotate(38 104 116)"/>
+    <ellipse cx="142" cy="144" rx="16" ry="8" transform="rotate(40 142 144)"/>
+  </g>
+  <!-- Second textured gourd -->
+  <path d="M126 112 C164 78 218 68 258 98 C266 106 260 124 246 130 C208 148 158 156 128 134 C118 126 118 118 126 112 Z" fill="#3f6212"/>
+  <path d="M140 120 Q188 94 242 108" stroke="#a3e635" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <path d="M148 134 Q198 114 238 122" stroke="#84cc16" stroke-width="5" stroke-dasharray="8 8" stroke-linecap="round"/>
+</svg>

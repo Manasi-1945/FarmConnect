@@ -1,0 +1,147 @@
+[
+  {
+    "_id": { "$oid": "680e40000000000000000001" },
+    "dealId": "50e636dd-ff5d-4fc4-8e22-480f0f26bbf1",
+    "buyer": { "$oid": "680e10000000000000000005" },
+    "buyerName": "Kriti Patil",
+    "items": [
+      {
+        "product": { "$oid": "680e20000000000000000001" },
+        "farmer": { "$oid": "680e10000000000000000001" },
+        "name": "Bhendi",
+        "price": 25,
+        "quantity": 5000,
+        "total": 125000,
+        "image": "/images/bhendi.svg"
+      },
+      {
+        "product": { "$oid": "680e20000000000000000002" },
+        "farmer": { "$oid": "680e10000000000000000001" },
+        "name": "Bitter Gourd",
+        "price": 40,
+        "quantity": 4000,
+        "total": 160000,
+        "image": "/images/bitter-gourd.svg"
+      }
+    ],
+    "subtotal": 285000,
+    "shippingFee": 0,
+    "discount": 0,
+    "promoCode": "",
+    "totalAmount": 285000,
+    "paymentMethod": "Cash on Delivery",
+    "paymentStatus": "pending",
+    "pickupPoint": "Warehouse",
+    "shippingAddress": {
+      "fullName": "Kriti Patil",
+      "phone": "9850202201",
+      "address": "Ruikar Colony, Near Market Yard",
+      "city": "Kolhapur",
+      "state": "Maharashtra",
+      "pincode": "416005"
+    },
+    "status": "confirmed",
+    "transporter": { "$oid": "680e10000000000000000007" },
+    "trackingHistory": [
+      { "status": "pending", "note": "Order placed by buyer", "timestamp": { "$date": "2025-04-27T07:00:00.000Z" } },
+      { "status": "confirmed", "note": "Confirmed by Rajesh Patil", "timestamp": { "$date": "2025-04-27T08:15:00.000Z" } }
+    ],
+    "createdAt": { "$date": "2025-04-27T07:00:00.000Z" },
+    "updatedAt": { "$date": "2025-04-27T08:15:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "680e40000000000000000002" },
+    "dealId": "7c35a319-a9ac-4870-9607-b5d8cd65ffb3",
+    "buyer": { "$oid": "680e10000000000000000005" },
+    "buyerName": "Kriti Patil",
+    "items": [
+      {
+        "product": { "$oid": "680e20000000000000000006" },
+        "farmer": { "$oid": "680e10000000000000000001" },
+        "name": "Coriander",
+        "price": 20,
+        "quantity": 6000,
+        "total": 120000,
+        "image": "/images/coriander.svg"
+      },
+      {
+        "product": { "$oid": "680e20000000000000000007" },
+        "farmer": { "$oid": "680e10000000000000000001" },
+        "name": "Lady Finger",
+        "price": 28,
+        "quantity": 4500,
+        "total": 126000,
+        "image": "/images/bhendi.svg"
+      }
+    ],
+    "subtotal": 246000,
+    "shippingFee": 0,
+    "discount": 0,
+    "promoCode": "",
+    "totalAmount": 246000,
+    "paymentMethod": "UPI",
+    "paymentStatus": "paid",
+    "upiId": "kriti.patil@okaxis",
+    "pickupPoint": "Warehouse",
+    "shippingAddress": {
+      "fullName": "Kriti Patil",
+      "phone": "9850202201",
+      "address": "Ruikar Colony, Near Market Yard",
+      "city": "Kolhapur",
+      "state": "Maharashtra",
+      "pincode": "416005"
+    },
+    "status": "in_transit",
+    "transporter": { "$oid": "680e10000000000000000007" },
+    "trackingHistory": [
+      { "status": "pending", "note": "Order placed with UPI", "timestamp": { "$date": "2025-04-27T06:00:00.000Z" } },
+      { "status": "confirmed", "note": "Payment verified & deal confirmed", "timestamp": { "$date": "2025-04-27T06:30:00.000Z" } },
+      { "status": "in_transit", "note": "Picked up by Vikram Shinde (MH-09-FC-4521)", "timestamp": { "$date": "2025-04-27T11:00:00.000Z" } }
+    ],
+    "createdAt": { "$date": "2025-04-27T06:00:00.000Z" },
+    "updatedAt": { "$date": "2025-04-27T11:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "680e40000000000000000003" },
+    "dealId": "d032bedf-a8a5-4b4f-9d7e-afd9f2fc912c",
+    "buyer": { "$oid": "680e10000000000000000006" },
+    "buyerName": "Amit Chavan",
+    "items": [
+      {
+        "product": { "$oid": "680e20000000000000000001" },
+        "farmer": { "$oid": "680e10000000000000000001" },
+        "name": "Bhendi",
+        "price": 25,
+        "quantity": 58,
+        "total": 1450,
+        "image": "/images/bhendi.svg"
+      }
+    ],
+    "subtotal": 1450,
+    "shippingFee": 0,
+    "discount": 0,
+    "promoCode": "",
+    "totalAmount": 1450,
+    "paymentMethod": "UPI",
+    "paymentStatus": "paid",
+    "upiId": "amit.chavan@ybl",
+    "pickupPoint": "Warehouse",
+    "shippingAddress": {
+      "fullName": "Amit Chavan",
+      "phone": "9850202202",
+      "address": "Gultekdi Market Yard, Block B-12",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "pincode": "411037"
+    },
+    "status": "delivered",
+    "transporter": { "$oid": "680e10000000000000000008" },
+    "trackingHistory": [
+      { "status": "pending", "note": "Order placed with UPI", "timestamp": { "$date": "2025-04-26T09:00:00.000Z" } },
+      { "status": "confirmed", "note": "Confirmed by Rajesh Patil", "timestamp": { "$date": "2025-04-26T10:00:00.000Z" } },
+      { "status": "delivered", "note": "Delivered at Gultekdi Market Yard, Pune", "timestamp": { "$date": "2025-04-27T09:00:00.000Z" } }
+    ],
+    "createdAt": { "$date": "2025-04-26T09:00:00.000Z" },
+    "updatedAt": { "$date": "2025-04-27T09:00:00.000Z" }
+  }
+]

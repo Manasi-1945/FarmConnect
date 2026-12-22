@@ -1,179 +1,156 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  FaLeaf,
-  FaShoppingBasket,
-  FaTruck,
-  FaUsers
-} from "react-icons/fa";
+import { FaMapMarkerAlt, FaStar, FaLeaf, FaHandshake, FaTruck } from "react-icons/fa";
+import api from "../utils/api";
+import { SAMPLE_FARMERS } from "../utils/sampleData";
 
 function Home() {
+  const [farmers, setFarmers] = useState(SAMPLE_FARMERS);
+
+  useEffect(() => {
+    api
+      .get("/auth/farmers")
+      .then((res) => {
+        if (res.data?.success && res.data.farmers?.length > 0) {
+          setFarmers(res.data.farmers.slice(0, 4));
+        }
+      })
+      .catch(() => {
+        // Keep local sample farmers when offline
+      });
+  }, []);
+
   return (
-    <div>
+    <div className="bg-white">
+      {/* Hero Section matching report Page 14 screenshot */}
+      <section className="relative bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 pt-4 pb-10 relative">
+          <div className="relative w-full min-h-[260px] sm:min-h-[360px] flex items-center justify-center">
+            <img
+              src="/images/hero-plow.svg"
+              alt="Farmer plowing field"
+              className="w-full h-full object-contain max-h-[380px] opacity-90 select-none pointer-events-none"
+            />
 
-      {/* Hero Section */}
-      <section className="bg-green-50 min-h-[500px] flex items-center">
-        <div className="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+            {/* Centered FarmConnect overlay text & CTA buttons */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+              <div className="bg-white/75 backdrop-blur-[1px] px-6 py-4 rounded-xl">
+                <h1 className="text-4xl sm:text-5xl font-bold text-green-700 tracking-tight">
+                  FarmConnect
+                </h1>
+                <p className="mt-2 text-sm sm:text-base font-medium text-green-700">
+                  Empowering farmers, nourishing homes
+                </p>
 
-          <div>
-            <p className="text-green-700 font-semibold text-lg mb-3">
-              🌱 Welcome to FarmConnect
-            </p>
-
-            <h1 className="text-5xl font-bold text-gray-800 leading-tight">
-              Connecting Farmers
-              <span className="text-green-700"> Directly </span>
-              With Buyers
-            </h1>
-
-            <p className="text-gray-600 text-lg mt-6 leading-relaxed">
-              Buy fresh agricultural products directly from farmers,
-              discover quality crops, and simplify agricultural trade
-              with FarmConnect.
-            </p>
-
-            <div className="flex gap-4 mt-8">
-
-              <Link
-                to="/crops"
-                className="bg-green-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-800 transition"
-              >
-                Explore Crops
-              </Link>
-
-              <Link
-                to="/register"
-                className="border border-green-700 text-green-700 px-6 py-3 rounded-lg font-semibold hover:bg-green-100 transition"
-              >
-                Join FarmConnect
-              </Link>
-
+                <div className="mt-5 flex items-center justify-center gap-3">
+                  <Link
+                    to="/login"
+                    className="bg-black text-white text-xs sm:text-sm font-medium px-6 py-2.5 rounded-md hover:bg-gray-800 transition"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    to="/register"
+                    className="bg-black text-white text-xs sm:text-sm font-medium px-6 py-2.5 rounded-md hover:bg-gray-800 transition"
+                  >
+                    Register
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
-
-          {/* Hero Visual */}
-          <div className="bg-green-700 rounded-3xl p-10 text-white text-center shadow-xl">
-
-            <FaLeaf className="text-8xl mx-auto mb-6" />
-
-            <h2 className="text-3xl font-bold">
-              Fresh From Farm
-            </h2>
-
-            <p className="mt-3 text-green-100">
-              Better connections. Better opportunities.
-              Better agriculture.
-            </p>
-
-          </div>
-
         </div>
       </section>
 
+      {/* Connect Direct Farmers section matching report Page 14 screenshot */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <h2 className="text-center text-xl sm:text-2xl font-bold text-gray-900 mb-8">
+          Connect Direct Farmers from Various Regions
+        </h2>
 
-      {/* Features Section */}
-      <section className="py-16 bg-white">
-
-        <div className="max-w-7xl mx-auto px-6">
-
-          <div className="text-center mb-12">
-
-            <h2 className="text-3xl font-bold text-gray-800">
-              Why FarmConnect?
-            </h2>
-
-            <p className="text-gray-500 mt-3">
-              A simple platform connecting the agricultural ecosystem.
-            </p>
-
-          </div>
-
-
-          <div className="grid md:grid-cols-3 gap-8">
-
-            {/* Farmer */}
-            <div className="p-8 rounded-2xl bg-green-50 text-center hover:shadow-lg transition">
-
-              <FaLeaf className="text-5xl text-green-700 mx-auto mb-5" />
-
-              <h3 className="text-xl font-bold text-gray-800">
-                For Farmers
-              </h3>
-
-              <p className="text-gray-600 mt-3">
-                List your crops and reach potential buyers
-                directly.
-              </p>
-
-            </div>
-
-
-            {/* Buyer */}
-            <div className="p-8 rounded-2xl bg-green-50 text-center hover:shadow-lg transition">
-
-              <FaShoppingBasket className="text-5xl text-green-700 mx-auto mb-5" />
-
-              <h3 className="text-xl font-bold text-gray-800">
-                For Buyers
-              </h3>
-
-              <p className="text-gray-600 mt-3">
-                Discover fresh agricultural products and
-                place orders easily.
-              </p>
-
-            </div>
-
-
-            {/* Transporter */}
-            <div className="p-8 rounded-2xl bg-green-50 text-center hover:shadow-lg transition">
-
-              <FaTruck className="text-5xl text-green-700 mx-auto mb-5" />
-
-              <h3 className="text-xl font-bold text-gray-800">
-                For Transporters
-              </h3>
-
-              <p className="text-gray-600 mt-3">
-                Connect with orders that require reliable
-                transportation.
-              </p>
-
-            </div>
-
-          </div>
-
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {farmers.map((farmer) => {
+            const id = farmer.id || farmer._id;
+            return (
+              <Link
+                key={id}
+                to={`/farmers?region=${encodeURIComponent(farmer.region || "")}`}
+                className="group bg-white border border-gray-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition"
+              >
+                <div className="h-44 bg-gray-100 overflow-hidden">
+                  <img
+                    src={farmer.profileImage || "/images/farmer-1.svg"}
+                    alt={farmer.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  />
+                </div>
+                <div className="p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-semibold text-gray-900 text-sm truncate">
+                      {farmer.name}
+                    </h3>
+                    <span className="inline-flex items-center gap-1 text-xs text-amber-600 font-medium">
+                      <FaStar className="text-[11px]" />
+                      {Number(farmer.rating || 4.7).toFixed(1)}
+                    </span>
+                  </div>
+                  <p className="text-xs text-green-700 font-medium mt-0.5 truncate">
+                    {farmer.farmName || "Regional Grower"}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1 flex items-center gap-1">
+                    <FaMapMarkerAlt className="text-[11px]" />
+                    {[farmer.city, farmer.state].filter(Boolean).join(", ")}
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
-      </section>
-
-
-      {/* CTA Section */}
-      <section className="bg-green-700 text-white py-16">
-
-        <div className="max-w-4xl mx-auto text-center px-6">
-
-          <FaUsers className="text-5xl mx-auto mb-5" />
-
-          <h2 className="text-3xl font-bold">
-            Be Part of the FarmConnect Community
-          </h2>
-
-          <p className="mt-4 text-green-100 text-lg">
-            Whether you are a farmer, buyer, or transporter,
-            FarmConnect helps you connect with the right people.
-          </p>
-
+        <div className="text-center mt-8">
           <Link
-            to="/register"
-            className="inline-block mt-8 bg-white text-green-700 px-7 py-3 rounded-lg font-bold hover:bg-green-50 transition"
+            to="/crops"
+            className="inline-block bg-black text-white text-sm font-medium px-6 py-2.5 rounded-md hover:bg-gray-800 transition"
           >
-            Get Started
+            Browse Fresh Crops
           </Link>
-
         </div>
-
       </section>
 
+      {/* Ecosystem Overview Strip */}
+      <section className="bg-green-50/60 border-t border-gray-100 py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-white border border-gray-200 rounded-xl p-6 text-center">
+              <div className="w-12 h-12 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center mb-4">
+                <FaLeaf className="text-xl" />
+              </div>
+              <h3 className="font-bold text-gray-900 mb-2">Direct Market Access</h3>
+              <p className="text-sm text-gray-600">
+                Farmers list crops with real-time prices, stock quantities, and organic labels directly for buyers.
+              </p>
+            </div>
+            <div className="bg-white border border-gray-200 rounded-xl p-6 text-center">
+              <div className="w-12 h-12 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center mb-4">
+                <FaHandshake className="text-xl" />
+              </div>
+              <h3 className="font-bold text-gray-900 mb-2">Fair & Transparent Deals</h3>
+              <p className="text-sm text-gray-600">
+                Compare the same produce across multiple farmers and place orders securely via COD or UPI.
+              </p>
+            </div>
+            <div className="bg-white border border-gray-200 rounded-xl p-6 text-center">
+              <div className="w-12 h-12 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center mb-4">
+                <FaTruck className="text-xl" />
+              </div>
+              <h3 className="font-bold text-gray-900 mb-2">Coordinated Logistics</h3>
+              <p className="text-sm text-gray-600">
+                Registered transporters receive order notifications and update live delivery tracking statuses.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

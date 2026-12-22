@@ -1,0 +1,30 @@
+[
+  {
+    "_id": { "$oid": "680e30000000000000000001" },
+    "user": { "$oid": "680e10000000000000000005" },
+    "items": [
+      {
+        "product": { "$oid": "680e20000000000000000004" },
+        "farmer": { "$oid": "680e10000000000000000003" },
+        "name": "Tomato",
+        "description": "Sun-ripened red tomatoes harvested at peak juiciness",
+        "image": "/images/tomato.svg",
+        "price": 26,
+        "quantity": 10,
+        "unit": "kg"
+      },
+      {
+        "product": { "$oid": "680e20000000000000000005" },
+        "farmer": { "$oid": "680e10000000000000000002" },
+        "name": "Spinach",
+        "description": "Crisp, iron-rich green spinach grown organically",
+        "image": "/images/spinach.svg",
+        "price": 20,
+        "quantity": 10,
+        "unit": "kg"
+      }
+    ],
+    "totalPrice": 460,
+    "updatedAt": { "$date": "2025-04-27T10:00:00.000Z" }
+  }
+]

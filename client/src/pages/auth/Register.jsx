@@ -1,75 +1,66 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import {
-  FaUser,
-  FaEnvelope,
-  FaPhone,
-  FaLock,
-  FaMapMarkerAlt,
-  FaLeaf
-} from "react-icons/fa";
-import axios from "axios";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { FaLeaf, FaUser, FaTruck } from "react-icons/fa";
 import { toast } from "react-toastify";
+import api from "../../utils/api";
+import { useAuth } from "../../context/AuthContext";
 
 function Register() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { login } = useAuth();
 
+  const initialRole = searchParams.get("role");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     password: "",
-    role: "buyer",
+    role: ["farmer", "buyer", "transporter"].includes(initialRole)
+      ? initialRole
+      : "buyer",
     address: "",
     city: "",
-    state: "",
-    pincode: ""
+    state: "Maharashtra",
+    pincode: "",
+    region: "Western Maharashtra",
+    farmName: "",
+    vehicleType: "",
+    vehicleNumber: ""
   });
-
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (
-      !formData.name ||
-      !formData.email ||
-      !formData.phone ||
-      !formData.password
-    ) {
+    if (!formData.name || !formData.email || !formData.phone || !formData.password) {
       toast.error("Please fill all required fields");
+      return;
+    }
+    if (formData.password.length < 6) {
+      toast.error("Password must be at least 6 characters");
       return;
     }
 
     try {
       setLoading(true);
-
-      const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/auth/register`,
-        formData
-      );
-
-      if (response.data.success) {
-        toast.success("Registration successful!");
-
-        setTimeout(() => {
-          navigate("/login");
-        }, 1000);
+      const response = await api.post("/auth/register", formData);
+      if (response.data?.success) {
+        if (response.data.token) {
+          login(response.data.user, response.data.token);
+        }
+        toast.success("Account created successfully!");
+        const r = response.data.user?.role || formData.role;
+        if (r === "farmer") navigate("/farmer/dashboard");
+        else if (r === "transporter") navigate("/transporter/dashboard");
+        else navigate("/crops");
       }
-
     } catch (error) {
-      console.error("Registration error:", error);
-
       toast.error(
-        error.response?.data?.message ||
-        "Registration failed. Please try again."
+        error.response?.data?.message || "Registration failed. Please try again."
       );
     } finally {
       setLoading(false);
@@ -77,333 +68,250 @@ function Register() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-72px)] bg-green-50 py-12 px-4">
-
+    <div className="min-h-[calc(100vh-64px)] bg-green-50/40 py-10 px-4">
       <div className="max-w-3xl mx-auto">
-
-        {/* Header */}
-        <div className="text-center mb-8">
-
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-green-700 text-white rounded-full mb-4">
-            <FaLeaf className="text-3xl" />
-          </div>
-
-          <h1 className="text-3xl font-bold text-gray-800">
-            Create Your Account
-          </h1>
-
-          <p className="text-gray-600 mt-2">
-            Join the FarmConnect community
+        <div className="text-center mb-6">
+          <h1 className="text-3xl font-bold text-green-700">FarmConnect</h1>
+          <p className="text-sm text-gray-600 mt-1">
+            Create your account as a Farmer, Wholesaler (Buyer), or Transporter
           </p>
-
         </div>
 
+        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6 sm:p-8">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Role Selector */}
+            <div>
+              <h2 className="text-sm font-bold text-gray-900 mb-3">
+                Select Account Type
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { key: "farmer", label: "Farmer", desc: "List & sell crops", icon: FaLeaf },
+                  { key: "buyer", label: "Buyer / Wholesaler", desc: "Browse & buy fresh", icon: FaUser },
+                  { key: "transporter", label: "Transporter", desc: "Deliver farm orders", icon: FaTruck }
+                ].map((item) => {
+                  const Icon = item.icon;
+                  const active = formData.role === item.key;
+                  return (
+                    <button
+                      type="button"
+                      key={item.key}
+                      onClick={() => setFormData({ ...formData, role: item.key })}
+                      className={`p-4 rounded-lg border text-left transition cursor-pointer ${
+                        active
+                          ? "border-green-600 bg-green-50"
+                          : "border-gray-200 hover:border-gray-400"
+                      }`}
+                    >
+                      <Icon
+                        className={`text-xl mb-2 ${
+                          active ? "text-green-700" : "text-gray-500"
+                        }`}
+                      />
+                      <p className="text-sm font-semibold text-gray-900">
+                        {item.label}
+                      </p>
+                      <p className="text-xs text-gray-500">{item.desc}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-        {/* Registration Card */}
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-
-          <form onSubmit={handleSubmit}>
-
-            {/* Basic Information */}
-            <h2 className="text-xl font-bold text-green-700 mb-5">
-              Basic Information
-            </h2>
-
-            <div className="grid md:grid-cols-2 gap-5">
-
-              {/* Name */}
+            {/* Basic Details */}
+            <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-semibold text-gray-700 mb-2">
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
                   Full Name *
                 </label>
-
-                <div className="relative">
-
-                  <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Enter your name"
-                    className="w-full border border-gray-300 rounded-lg py-3 pl-11 pr-4 outline-none focus:ring-2 focus:ring-green-500"
-                  />
-
-                </div>
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Enter full name"
+                  className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
+                />
               </div>
-
-
-              {/* Email */}
               <div>
-                <label className="block font-semibold text-gray-700 mb-2">
-                  Email *
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  Email Address *
                 </label>
-
-                <div className="relative">
-
-                  <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Enter your email"
-                    className="w-full border border-gray-300 rounded-lg py-3 pl-11 pr-4 outline-none focus:ring-2 focus:ring-green-500"
-                  />
-
-                </div>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="name@example.com"
+                  className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
+                />
               </div>
-
-
-              {/* Phone */}
               <div>
-                <label className="block font-semibold text-gray-700 mb-2">
-                  Phone *
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  Phone Number *
                 </label>
-
-                <div className="relative">
-
-                  <FaPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="Enter phone number"
-                    className="w-full border border-gray-300 rounded-lg py-3 pl-11 pr-4 outline-none focus:ring-2 focus:ring-green-500"
-                  />
-
-                </div>
+                <input
+                  type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder="10-digit mobile number"
+                  className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
+                />
               </div>
-
-
-              {/* Password */}
               <div>
-                <label className="block font-semibold text-gray-700 mb-2">
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
                   Password *
                 </label>
+                <input
+                  type="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="Minimum 6 characters"
+                  className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
+                />
+              </div>
+            </div>
 
-                <div className="relative">
-
-                  <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-
+            {/* Role-specific fields */}
+            {formData.role === "farmer" && (
+              <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    Farm Name
+                  </label>
                   <input
-                    type="password"
-                    name="password"
-                    value={formData.password}
+                    type="text"
+                    name="farmName"
+                    value={formData.farmName}
                     onChange={handleChange}
-                    placeholder="Create password"
-                    className="w-full border border-gray-300 rounded-lg py-3 pl-11 pr-4 outline-none focus:ring-2 focus:ring-green-500"
+                    placeholder="e.g., Panchganga Organic Farms"
+                    className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
                   />
-
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    Region
+                  </label>
+                  <input
+                    type="text"
+                    name="region"
+                    value={formData.region}
+                    onChange={handleChange}
+                    placeholder="e.g., Western Maharashtra"
+                    className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
+                  />
                 </div>
               </div>
+            )}
 
-            </div>
-
-
-            {/* Role */}
-            <h2 className="text-xl font-bold text-green-700 mt-8 mb-5">
-              Account Type
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-              <label
-                className={`border rounded-xl p-4 cursor-pointer text-center transition ${
-                  formData.role === "farmer"
-                    ? "border-green-600 bg-green-50"
-                    : "border-gray-300"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="role"
-                  value="farmer"
-                  checked={formData.role === "farmer"}
-                  onChange={handleChange}
-                  className="hidden"
-                />
-
-                <FaLeaf className="text-3xl text-green-700 mx-auto mb-2" />
-
-                <span className="font-semibold">
-                  Farmer
-                </span>
-              </label>
-
-
-              <label
-                className={`border rounded-xl p-4 cursor-pointer text-center transition ${
-                  formData.role === "buyer"
-                    ? "border-green-600 bg-green-50"
-                    : "border-gray-300"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="role"
-                  value="buyer"
-                  checked={formData.role === "buyer"}
-                  onChange={handleChange}
-                  className="hidden"
-                />
-
-                <FaUser className="text-3xl text-green-700 mx-auto mb-2" />
-
-                <span className="font-semibold">
-                  Buyer
-                </span>
-              </label>
-
-
-              <label
-                className={`border rounded-xl p-4 cursor-pointer text-center transition ${
-                  formData.role === "transporter"
-                    ? "border-green-600 bg-green-50"
-                    : "border-gray-300"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="role"
-                  value="transporter"
-                  checked={formData.role === "transporter"}
-                  onChange={handleChange}
-                  className="hidden"
-                />
-
-                <FaMapMarkerAlt className="text-3xl text-green-700 mx-auto mb-2" />
-
-                <span className="font-semibold">
-                  Transporter
-                </span>
-              </label>
-
-            </div>
-
+            {formData.role === "transporter" && (
+              <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    Vehicle Type
+                  </label>
+                  <input
+                    type="text"
+                    name="vehicleType"
+                    value={formData.vehicleType}
+                    onChange={handleChange}
+                    placeholder="e.g., Refrigerated Mini Truck"
+                    className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    Vehicle Number
+                  </label>
+                  <input
+                    type="text"
+                    name="vehicleNumber"
+                    value={formData.vehicleNumber}
+                    onChange={handleChange}
+                    placeholder="e.g., MH-09-FC-4521"
+                    className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
+                  />
+                </div>
+              </div>
+            )}
 
             {/* Address */}
-            <h2 className="text-xl font-bold text-green-700 mt-8 mb-5">
-              Address
-            </h2>
-
-            <div className="grid md:grid-cols-2 gap-5">
-
-              {/* Address */}
-              <div className="md:col-span-2">
-
-                <label className="block font-semibold text-gray-700 mb-2">
+            <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
                   Address
                 </label>
-
                 <input
                   type="text"
                   name="address"
                   value={formData.address}
                   onChange={handleChange}
-                  placeholder="Enter your address"
-                  className="w-full border border-gray-300 rounded-lg py-3 px-4 outline-none focus:ring-2 focus:ring-green-500"
+                  placeholder="Street, Village, Landmark"
+                  className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
                 />
-
               </div>
-
-
-              {/* City */}
               <div>
-
-                <label className="block font-semibold text-gray-700 mb-2">
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
                   City
                 </label>
-
                 <input
                   type="text"
                   name="city"
                   value={formData.city}
                   onChange={handleChange}
-                  placeholder="Enter city"
-                  className="w-full border border-gray-300 rounded-lg py-3 px-4 outline-none focus:ring-2 focus:ring-green-500"
+                  placeholder="e.g., Kolhapur"
+                  className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
                 />
-
               </div>
-
-
-              {/* State */}
-              <div>
-
-                <label className="block font-semibold text-gray-700 mb-2">
-                  State
-                </label>
-
-                <input
-                  type="text"
-                  name="state"
-                  value={formData.state}
-                  onChange={handleChange}
-                  placeholder="Enter state"
-                  className="w-full border border-gray-300 rounded-lg py-3 px-4 outline-none focus:ring-2 focus:ring-green-500"
-                />
-
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    State
+                  </label>
+                  <input
+                    type="text"
+                    name="state"
+                    value={formData.state}
+                    onChange={handleChange}
+                    placeholder="Maharashtra"
+                    className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    Pincode
+                  </label>
+                  <input
+                    type="text"
+                    name="pincode"
+                    value={formData.pincode}
+                    onChange={handleChange}
+                    placeholder="416005"
+                    className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none focus:border-green-600"
+                  />
+                </div>
               </div>
-
-
-              {/* Pincode */}
-              <div>
-
-                <label className="block font-semibold text-gray-700 mb-2">
-                  Pincode
-                </label>
-
-                <input
-                  type="text"
-                  name="pincode"
-                  value={formData.pincode}
-                  onChange={handleChange}
-                  placeholder="Enter pincode"
-                  className="w-full border border-gray-300 rounded-lg py-3 px-4 outline-none focus:ring-2 focus:ring-green-500"
-                />
-
-              </div>
-
             </div>
 
-
-            {/* Submit */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-8 bg-green-700 hover:bg-green-800 disabled:bg-green-400 text-white font-bold py-3 rounded-lg transition"
+              className="w-full bg-black text-white font-semibold py-3 rounded-md hover:bg-gray-800 transition cursor-pointer disabled:opacity-60"
             >
-              {loading ? "Creating Account..." : "Create Account"}
+              {loading ? "Creating Account..." : "Register"}
             </button>
-
           </form>
 
-
-          {/* Login */}
-          <div className="text-center mt-6">
-
-            <p className="text-gray-600">
-              Already have an account?{" "}
-
-              <Link
-                to="/login"
-                className="text-green-700 font-bold hover:underline"
-              >
-                Login
-              </Link>
-
-            </p>
-
-          </div>
-
+          <p className="text-center text-xs text-gray-600 mt-5">
+            Already have an account?{" "}
+            <Link to="/login" className="text-green-700 font-semibold hover:underline">
+              Login
+            </Link>
+          </p>
         </div>
-
       </div>
-
     </div>
   );
 }

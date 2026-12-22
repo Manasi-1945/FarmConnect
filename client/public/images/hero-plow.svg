@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" fill="none">
+  <rect width="1200" height="420" fill="#ffffff"/>
+  <!-- Birds flying -->
+  <path d="M235 66c22-18 44-16 62 4 14-18 36-22 56-8-18 12-36 16-54 14-20 4-42 2-64-10z" fill="#374151"/>
+  <path d="M405 112c14-11 28-10 38 2 10-12 24-14 36-6-12 8-22 10-34 10-14 2-28 1-40-6z" fill="#374151"/>
+  <path d="M1018 205c18-16 38-14 52 2 12-14 30-16 46-6-16 10-30 14-44 12-16 4-34 2-54-8z" fill="#374151"/>
+  <path d="M770 100c12-10 24-9 34 2 8-10 20-12 32-5-10 7-20 9-30 9-12 2-24 1-36-6z" fill="#4b5563"/>
+  <!-- Ground horizon curve -->
+  <path d="M0 398 Q320 340 600 375 T1200 360" stroke="#374151" stroke-width="4" fill="none"/>
+  <path d="M100 408 Q360 356 660 392 T1120 380" stroke="#6b7280" stroke-width="2" fill="none"/>
+  <!-- Left: Bullock / Ox line-art -->
+  <g stroke="#2d3748" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Horns & head -->
+    <path d="M235 162 C222 120 208 110 228 108 C240 108 248 134 248 158"/>
+    <path d="M286 156 C294 114 316 104 328 116 C318 128 304 142 296 164"/>
+    <path d="M235 162 L210 198 C206 206 210 218 220 220 L255 216 L286 184"/>
+    <circle cx="242" cy="182" r="4" fill="#2d3748"/>
+    <!-- Ears & neck hump -->
+    <path d="M288 164 C320 128 358 122 390 142 C425 164 468 172 522 174 C576 176 626 190 658 224 C676 244 684 274 680 302"/>
+    <!-- Tail -->
+    <path d="M674 268 C696 276 710 300 704 334"/>
+    <path d="M698 326 L706 346 L712 328" fill="#2d3748"/>
+    <!-- Body underbelly -->
+    <path d="M250 220 C248 258 264 282 292 292 C350 308 420 298 486 300 C540 302 588 304 612 290"/>
+    <!-- Legs -->
+    <path d="M312 292 L292 382 L274 396"/>
+    <path d="M342 296 L354 366 L342 394"/>
+    <path d="M552 296 L536 378 L522 394"/>
+    <path d="M602 290 L618 370 L638 392"/>
+    <!-- Yoke bar -->
+    <path d="M340 162 L735 304" stroke-width="6"/>
+    <path d="M328 148 L352 174" stroke-width="8"/>
+  </g>
+  <!-- Right: Farmer holding stick & plow -->
+  <g stroke="#2d3748" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Turban & head -->
+    <path d="M840 120 C840 88 866 68 902 72 C928 74 944 92 940 116 C922 108 874 108 840 120 Z" fill="#f3f4f6"/>
+    <path d="M852 122 C848 148 862 168 886 168 C908 168 924 150 924 126"/>
+    <path d="M862 146 Q874 152 886 146" stroke-width="3"/>
+    <!-- Torso & arms -->
+    <path d="M854 176 L832 232 L802 288"/>
+    <path d="M920 174 L956 226 L946 310"/>
+    <path d="M854 176 C878 188 902 188 920 174"/>
+    <!-- Stick raised -->
+    <path d="M776 74 L860 198" stroke-width="6"/>
+    <path d="M840 196 L798 128"/>
+    <!-- Lower plow frame -->
+    <path d="M722 308 L818 308 L832 374 L768 394 Z"/>
+    <path d="M812 292 L826 392"/>
+    <path d="M882 288 L912 388"/>
+    <path d="M936 296 L962 388"/>
+  </g>
+</svg>

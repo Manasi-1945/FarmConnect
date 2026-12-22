@@ -1,0 +1,28 @@
+[
+  {
+    "_id": { "$oid": "680e60000000000000000001" },
+    "reportedBy": { "$oid": "680e10000000000000000001" },
+    "order": { "$oid": "680e40000000000000000001" },
+    "title": "Delay in pickup slot confirmation",
+    "category": "logistics",
+    "description": "Requested morning pickup window for Bhendi & Bitter Gourd lot to preserve freshness. Awaiting exact arrival time from transporter.",
+    "priority": "medium",
+    "status": "in_review",
+    "resolutionNote": "Logistics coordinator notified transporter Vikram Shinde.",
+    "createdAt": { "$date": "2025-04-27T09:00:00.000Z" },
+    "updatedAt": { "$date": "2025-04-27T09:30:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "680e60000000000000000002" },
+    "reportedBy": { "$oid": "680e10000000000000000002" },
+    "order": null,
+    "title": "Need bulk crate packaging guidelines",
+    "category": "crop_quality",
+    "description": "Requesting standard crate weight labels for inter-city Broccoli shipments.",
+    "priority": "low",
+    "status": "resolved",
+    "resolutionNote": "Shared 10kg ventilated crate labeling guide via email.",
+    "createdAt": { "$date": "2025-04-24T12:00:00.000Z" },
+    "updatedAt": { "$date": "2025-04-25T10:00:00.000Z" }
+  }
+]

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <rect width="320" height="220" fill="#f8fafc"/>
+  <ellipse cx="160" cy="184" rx="100" ry="15" fill="#e2e8f0"/>
+  <!-- Back tomato -->
+  <circle cx="196" cy="122" r="56" fill="#dc2626"/>
+  <ellipse cx="178" cy="102" rx="16" ry="10" fill="#f87171" transform="rotate(-25 178 102)"/>
+  <path d="M196 68 L186 52 L198 62 L212 48 L204 66 L220 70 L202 74 L196 86 L190 74 L172 72 Z" fill="#15803d"/>
+  <!-- Front tomato -->
+  <circle cx="132" cy="128" r="58" fill="#ef4444"/>
+  <ellipse cx="110" cy="106" rx="18" ry="10" fill="#fca5a5" transform="rotate(-28 110 106)"/>
+  <path d="M132 72 L122 54 L134 66 L150 52 L140 70 L158 76 L138 78 L132 92 L124 78 L106 76 Z" fill="#16a34a"/>
+</svg>

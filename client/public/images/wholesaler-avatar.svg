@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <rect width="360" height="360" rx="20" fill="#fff7ed"/>
+  <circle cx="180" cy="180" r="142" fill="#ffedd5"/>
+  <!-- Shoulders & vest -->
+  <path d="M88 320 C92 252 130 228 180 228 C230 228 268 252 272 320 Z" fill="#16a34a"/>
+  <path d="M150 228 L180 278 L210 228 Z" fill="#fef3c7"/>
+  <!-- Neck -->
+  <rect x="160" y="196" width="40" height="38" rx="16" fill="#d98a55"/>
+  <!-- Face -->
+  <ellipse cx="180" cy="158" rx="54" ry="60" fill="#e59a66"/>
+  <!-- Eyes -->
+  <ellipse cx="160" cy="152" rx="10" ry="12" fill="#ffffff"/>
+  <ellipse cx="200" cy="152" rx="10" ry="12" fill="#ffffff"/>
+  <circle cx="162" cy="154" r="5" fill="#1f2937"/>
+  <circle cx="202" cy="154" r="5" fill="#1f2937"/>
+  <!-- Eyebrows -->
+  <path d="M148 134 Q160 126 172 134" stroke="#3f2718" stroke-width="5" stroke-linecap="round"/>
+  <path d="M188 134 Q200 126 212 134" stroke="#3f2718" stroke-width="5" stroke-linecap="round"/>
+  <!-- Big mustache & cheerful smile -->
+  <path d="M132 184 Q158 164 180 180 Q202 164 228 184 Q206 196 180 188 Q154 196 132 184 Z" fill="#3f2718"/>
+  <path d="M164 195 Q180 208 196 195" stroke="#991b1b" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Colorful traditional turban -->
+  <path d="M116 132 C108 72 146 38 186 40 C230 42 256 76 244 134 C216 112 148 110 116 132 Z" fill="#ef4444"/>
+  <path d="M122 106 Q182 62 242 104" stroke="#facc15" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M126 84 Q182 48 238 82" stroke="#f97316" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M118 128 Q182 96 244 128" stroke="#dc2626" stroke-width="8" fill="none"/>
+  <ellipse cx="182" cy="52" rx="18" ry="12" fill="#f59e0b"/>
+</svg>

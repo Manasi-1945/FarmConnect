@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d1fae5"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#65a30d"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" rx="16" fill="url(#sky)"/>
+  <circle cx="490" cy="82" r="46" fill="#fde68a" opacity="0.85"/>
+  <!-- Rolling hills -->
+  <path d="M0 245 Q150 185 320 235 T600 215 V420 H0 Z" fill="#84cc16"/>
+  <path d="M0 280 Q210 235 420 278 T600 262 V420 H0 Z" fill="url(#field)"/>
+  <!-- Crop rows -->
+  <g stroke="#bef264" stroke-width="3" opacity="0.6">
+    <path d="M40 420 L220 280"/>
+    <path d="M140 420 L270 280"/>
+    <path d="M260 420 L310 280"/>
+    <path d="M380 420 L355 280"/>
+    <path d="M510 420 L405 280"/>
+  </g>
+  <!-- Farmer illustration -->
+  <g transform="translate(215,90)">
+    <!-- Turban -->
+    <ellipse cx="85" cy="54" rx="46" ry="30" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+    <path d="M42 54 Q85 26 128 54" stroke="#f59e0b" stroke-width="4" fill="none"/>
+    <path d="M45 64 Q85 40 125 64" stroke="#d97706" stroke-width="3" fill="none"/>
+    <!-- Face -->
+    <circle cx="85" cy="86" r="32" fill="#d97742"/>
+    <circle cx="74" cy="82" r="3.5" fill="#1f2937"/>
+    <circle cx="96" cy="82" r="3.5" fill="#1f2937"/>
+    <!-- Mustache & smile -->
+    <path d="M68 97 Q78 90 85 95 Q92 90 102 97" stroke="#1f2937" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M74 103 Q85 112 96 103" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- Kurta body -->
+    <path d="M38 148 Q85 122 132 148 L142 290 H28 Z" fill="#e5e7eb"/>
+    <path d="M85 134 V215" stroke="#9ca3af" stroke-width="3"/>
+    <!-- Scarf / Gamcha -->
+    <path d="M48 134 L85 170 L122 134" stroke="#dc2626" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <!-- Wooden hoe across shoulder -->
+    <path d="M-40 185 L210 112" stroke="#78350f" stroke-width="10" stroke-linecap="round"/>
+    <rect x="-54" y="160" width="26" height="58" rx="4" transform="rotate(-17 -41 189)" fill="#64748b"/>
+    <!-- Arms -->
+    <path d="M40 152 Q6 175 18 205 L56 196" stroke="#d97742" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <path d="M130 152 Q162 175 148 208 L112 195" stroke="#d97742" stroke-width="18" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>
